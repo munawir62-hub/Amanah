@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI PAI Kelas 7: Jujur, Amanah, & Istiqomah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f766e', /* Teal 700 */
+                        secondary: '#14b8a6', /* Teal 500 */
+                        accent: '#f59e0b', /* Amber 500 */
+                        dark: '#1e293b' /* Slate 800 */
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .arabic {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+        }
+        .serif-cert {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        @media print {
+            header, nav, footer, #progress-modal, .no-print, .tab-btn, main > :not(#tab-sertifikat), #certificate-form-panel {
+                display: none !important;
+            }
+            body, main {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #tab-sertifikat {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #certificate-frame {
+                border: 10px double #0f766e !important;
+                box-shadow: none !important;
+                background-color: #fffbeb !important; /* amber-50 equivalent */
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 2.5rem !important;
+                box-sizing: border-box !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-primary text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white p-2 rounded-lg text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg md:text-xl">MPI PAI Kelas 7</h1>
+                    <p class="text-xs text-teal-100">Jujur, Amanah, dan Istiqomah • Semester 1</p>
+                </div>
+            </div>
+            <!-- Progress Bar Tracker on Navbar for Quick Access -->
+            <div class="hidden sm:flex items-center space-x-3 bg-teal-800/60 px-3.5 py-1.5 rounded-xl border border-teal-600/50">
+                <span class="text-xs font-semibold">Progres Belajar:</span>
+                <div class="w-24 bg-teal-950 rounded-full h-2">
+                    <div id="nav-progress-bar" class="bg-accent h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+                <span id="nav-progress-text" class="text-xs font-bold text-accent">10%</span>
+            </div>
+            <!-- Hamburger menu for mobile -->
+            <button onclick="toggleMobileNav()" class="md:hidden text-white focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto w-full flex-grow flex flex-col md:flex-row">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="bg-white w-full md:w-64 flex-shrink-0 border-r border-slate-200 p-4 hidden md:block">
+            
+            <!-- Dynamic Completeness Progress Window -->
+            <div class="mb-5 p-4 bg-gradient-to-br from-teal-50 to-slate-50 rounded-2xl border border-teal-100 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Ketuntasan MPI</span>
+                    <button onclick="toggleProgressModal()" class="text-[10px] text-primary hover:underline font-semibold flex items-center">
+                        Detail <span>🔍</span>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-3 mb-2">
+                    <div class="flex-grow bg-slate-200 rounded-full h-3 overflow-hidden">
+                        <div id="sidebar-progress-bar" class="bg-gradient-to-r from-teal-600 to-secondary h-3 rounded-full transition-all duration-500" style="width: 10%"></div>
+                    </div>
+                    <span id="sidebar-progress-text" class="text-sm font-extrabold text-primary">10%</span>
+                </div>
+                <p id="progress-desc" class="text-[10px] text-slate-500 italic leading-snug">Lanjutkan membaca halaman pendahuluan untuk memulai pembelajaran.</p>
+            </div>
+
+            <div class="space-y-1">
+                <button onclick="switchTab('pendahuluan')" id="btn-pendahuluan" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition duration-200 flex items-center space-x-3 bg-primary text-white font-medium">
+                    <span>🏠</span> <span>Pendahuluan</span>
+                </button>
+                <button onclick="switchTab('peta-konsep')" id="btn-peta-konsep" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition duration-200 flex items-center space-x-3 text-slate-600 hover:bg-slate-100 hover:text-primary">
+                    <span>🗺️</span> <span>Peta Konsep</span>
+                </button>
+                <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition duration-200 flex items-center space-x-3 text-slate-600 hover:bg-slate-100 hover:text-primary">
+                    <span>📖</span> <span>Pembahasan Materi</span>
+                </button>
+                <button onclick="switchTab('penerapan')" id="btn-penerapan" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition duration-200 flex items-center space-x-3 text-slate-600 hover:bg-slate-100 hover:text-primary">
+                    <span>🌱</span> <span>Penerapan & Kiat</span>
+                </button>
+                <button onclick="switchTab('hikmah')" id="btn-hikmah" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition duration-200 flex items-center space-x-3 text-slate-600 hover:bg-slate-100 hover:text-primary">
+                    <span>✨</span> <span>Hikmah Perilaku</span>
+                </button>
+                <button onclick="switchTab('kuis')" id="btn-kuis" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition duration-200 flex items-center space-x-3 text-slate-600 hover:bg-slate-100 hover:text-primary">
+                    <span>📝</span> <span>Kuis Interaktif</span>
+                </button>
+                <button onclick="switchTab('refleksi')" id="btn-refleksi" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition duration-200 flex items-center space-x-3 text-slate-600 hover:bg-slate-100 hover:text-primary">
+                    <span>💭</span> <span>Lembar Refleksi</span>
+                </button>
+                <button onclick="switchTab('sertifikat')" id="btn-sertifikat" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition duration-200 flex items-center space-x-3 text-slate-600 hover:bg-slate-100 hover:text-primary">
+                    <span>🎓</span> <span>Sertifikat Hasil</span>
+                </button>
+            </div>
+            
+            <div class="mt-6 p-4 bg-teal-50 rounded-xl border border-teal-100 text-center">
+                <span class="text-xs font-semibold text-primary uppercase tracking-wider block mb-1">Pengembang</span>
+                <p class="text-sm font-bold text-slate-700">Guru PAI SMP</p>
+                <p class="text-xs text-slate-500">Merdeka Mengajar</p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow p-4 md:p-8 bg-slate-50 overflow-y-auto">
+            
+            <!-- 1. PENDAHULUAN -->
+            <section id="tab-pendahuluan" class="tab-content block space-y-6">
+                <div class="bg-gradient-to-r from-primary to-secondary text-white p-6 md:p-8 rounded-2xl shadow-md relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Selamat Datang</span>
+                        <h2 class="text-2xl md:text-4xl font-bold mt-3 mb-2">Membentuk Karakter Mulia</h2>
+                        <p class="text-teal-50 max-w-2xl text-sm md:text-base">Materi PAI dan Budi Pekerti Kelas VII SMP: Menjadi pribadi yang dicintai Allah SWT dan sesama manusia melalui sifat Jujur, Amanah, dan Istiqomah.</p>
+                        <button onclick="switchTab('peta-konsep')" class="mt-5 bg-accent hover:bg-amber-600 text-slate-900 font-semibold px-5 py-2.5 rounded-xl transition shadow duration-200 flex items-center space-x-2 text-sm">
+                            <span>Mulai Belajar</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                        </button>
+                    </div>
+                    <!-- Background shapes -->
+                    <div class="absolute right-0 bottom-0 opacity-10 translate-x-10 translate-y-10">
+                        <svg width="300" height="300" fill="currentColor" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Kompetensi Inti / Capaian Pembelajaran -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="bg-teal-100 text-primary p-2.5 rounded-xl">📍</div>
+                            <h3 class="font-bold text-lg text-slate-800">Tujuan Pembelajaran</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start space-x-2">
+                                <span class="text-secondary font-bold">✓</span>
+                                <span>Menjelaskan pengertian sikap jujur, amanah, dan istiqomah dengan benar.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-secondary font-bold">✓</span>
+                                <span>Menunjukkan dalil naqli dari Al-Qur'an tentang kejujuran, amanah, dan istiqomah.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-secondary font-bold">✓</span>
+                                <span>Menganalisis contoh perilaku jujur, amanah, dan istiqomah dalam kehidupan sehari-hari.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-secondary font-bold">✓</span>
+                                <span>Meyakini hikmah positif yang lahir dari penanaman ketiga perilaku tersebut.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Motivasi Karakter -->
+                    <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-amber-700 uppercase tracking-widest block mb-2">💡 Mutiara Hikmah</span>
+                            <blockquote class="italic text-slate-700 font-medium text-base mb-4 leading-relaxed">
+                                "Sesungguhnya kejujuran menuntun kepada kebaikan, dan kebaikan menuntun kepada surga. Dan sesungguhnya kebohongan menuntun kepada kejahatan, dan kejahatan menuntun kepada neraka."
+                            </blockquote>
+                        </div>
+                        <p class="text-xs text-slate-500 font-semibold">— HR. Bukhari dan Muslim</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. PETA KONSEP -->
+            <section id="tab-peta-konsep" class="tab-content hidden space-y-6">
+                <div class="text-center max-w-xl mx-auto mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">Peta Konsep Materi</h2>
+                    <p class="text-slate-500 text-sm">Pelajari alur hubungan konsep pembentukan karakter Islami melalui diagram interaktif di bawah ini.</p>
+                </div>
+
+                <!-- Interactive Concept Map -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center">
+                    <!-- Core Node -->
+                    <div class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-4 rounded-2xl shadow-md text-center max-w-xs mb-8">
+                        <span class="text-xs font-semibold uppercase tracking-widest">Karakter Utama</span>
+                        <h4 class="font-bold text-lg mt-1">Generasi Berakhlak Mulia</h4>
+                    </div>
+
+                    <!-- Connectors & Branches -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full relative z-10">
+                        
+                        <!-- Jujur Card -->
+                        <div onclick="openConceptDetail('jujur')" class="cursor-pointer hover:shadow-md transition duration-200 border border-slate-200 hover:border-teal-400 bg-teal-50/30 p-5 rounded-2xl text-center flex flex-col items-center group">
+                            <div class="bg-emerald-100 text-emerald-700 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mb-3 group-hover:scale-105 transition duration-200">1</div>
+                            <h5 class="font-bold text-lg text-slate-800 mb-1">JUJUR</h5>
+                            <p class="text-xs text-slate-500">Kesesuaian ucapan, tindakan, dan kenyataan.</p>
+                            <span class="text-[10px] mt-4 text-primary font-semibold group-hover:underline">Klik untuk detail ➔</span>
+                        </div>
+
+                        <!-- Amanah Card -->
+                        <div onclick="openConceptDetail('amanah')" class="cursor-pointer hover:shadow-md transition duration-200 border border-slate-200 hover:border-teal-400 bg-amber-50/30 p-5 rounded-2xl text-center flex flex-col items-center group">
+                            <div class="bg-amber-100 text-amber-700 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mb-3 group-hover:scale-105 transition duration-200">2</div>
+                            <h5 class="font-bold text-lg text-slate-800 mb-1">AMANAH</h5>
+                            <p class="text-xs text-slate-500">Dapat dipercaya dan menjaga tanggung jawab.</p>
+                            <span class="text-[10px] mt-4 text-primary font-semibold group-hover:underline">Klik untuk detail ➔</span>
+                        </div>
+
+                        <!-- Istiqomah Card -->
+                        <div onclick="openConceptDetail('istiqomah')" class="cursor-pointer hover:shadow-md transition duration-200 border border-slate-200 hover:border-teal-400 bg-blue-50/30 p-5 rounded-2xl text-center flex flex-col items-center group">
+                            <div class="bg-blue-100 text-blue-700 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mb-3 group-hover:scale-105 transition duration-200">3</div>
+                            <h5 class="font-bold text-lg text-slate-800 mb-1">ISTIQOMAH</h5>
+                            <p class="text-xs text-slate-500">Teguh pendirian dan konsisten berbuat baik.</p>
+                            <span class="text-[10px] mt-4 text-primary font-semibold group-hover:underline">Klik untuk detail ➔</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Details Panel inside Concept Map -->
+                    <div id="concept-detail" class="mt-8 w-full p-6 bg-slate-50 rounded-2xl border border-slate-200 hidden">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 id="detail-title" class="font-bold text-xl text-primary">Nama Konsep</h4>
+                            <button onclick="closeConceptDetail()" class="text-slate-400 hover:text-slate-600 font-bold text-sm">✖ Tutup</button>
+                        </div>
+                        <p id="detail-desc" class="text-slate-600 text-sm leading-relaxed mb-4">Deskripsi konsep.</p>
+                        <div class="bg-white p-4 rounded-xl border border-slate-100">
+                            <h5 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Aspek Penting:</h5>
+                            <ul id="detail-points" class="list-disc list-inside text-sm text-slate-600 space-y-1">
+                                <!-- Dynamic points insertion -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PEMBAHASAN MATERI -->
+            <section id="tab-materi" class="tab-content hidden space-y-6">
+                <!-- Sub tabs for materials -->
+                <div class="flex overflow-x-auto space-x-2 border-b border-slate-200 pb-2">
+                    <button onclick="switchMateriTab('sub-jujur')" id="materi-btn-jujur" class="materi-tab-btn flex-shrink-0 px-4 py-2 font-bold text-sm rounded-lg bg-primary text-white">1. Jujur (As-Sidqu)</button>
+                    <button onclick="switchMateriTab('sub-amanah')" id="materi-btn-amanah" class="materi-tab-btn flex-shrink-0 px-4 py-2 font-bold text-sm rounded-lg text-slate-600 hover:bg-slate-100">2. Amanah (Al-Amanah)</button>
+                    <button onclick="switchMateriTab('sub-istiqomah')" id="materi-btn-istiqomah" class="materi-tab-btn flex-shrink-0 px-4 py-2 font-bold text-sm rounded-lg text-slate-600 hover:bg-slate-100">3. Istiqomah (Al-Istiqamah)</button>
+                </div>
+
+                <!-- SUB MATERI: JUJUR -->
+                <div id="sub-jujur" class="materi-content block space-y-6">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md">Materi I</span>
+                            <h3 class="text-2xl font-bold text-slate-800">Menghiasi Diri dengan Kejujuran</h3>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                            Secara bahasa, <strong>jujur</strong> artinya berkata benar, nyata, atau keselarasan antara berita dengan kenyataan. Kebalikan dari jujur adalah dusta (kadzib). Dalam Islam, jujur merupakan salah satu fondasi utama keimanan seseorang.
+                        </p>
+
+                        <!-- Dalil Jujur -->
+                        <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-100 space-y-3">
+                            <span class="text-xs font-bold text-emerald-700 uppercase tracking-widest block">📖 Dalil Naqli (Al-Qur'an Surat At-Taubah Ayat 119)</span>
+                            <p class="arabic text-right text-2xl md:text-3xl leading-loose my-2 text-slate-800">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ</p>
+                            <p class="text-xs text-slate-500 italic mt-1 leading-relaxed">
+                                "Wahai orang-orang yang beriman! Bertakwalah kepada Allah, dan bersamalah kamu dengan orang-orang yang benar (jujur)."
+                            </p>
+                        </div>
+
+                        <h4 class="font-bold text-slate-800 pt-2">Klasifikasi Sifat Jujur (Imam Al-Ghazali):</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-primary mb-1">1. Jujur dalam Niat</h5>
+                                <p class="text-xs text-slate-500">Setiap perbuatan ditujukan murni untuk mencari ridha Allah semata, tanpa pamrih atau riya.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-primary mb-1">2. Jujur dalam Perkataan</h5>
+                                <p class="text-xs text-slate-500">Berita yang disampaikan sesuai dengan kenyataan sebenarnya yang terjadi.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-primary mb-1">3. Jujur dalam Perbuatan</h5>
+                                <p class="text-xs text-slate-500">Kesesuaian antara lahiriah (tindakan di depan publik) dengan batiniah (di belakang layar).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB MATERI: AMANAH -->
+                <div id="sub-amanah" class="materi-content hidden space-y-6">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md">Materi II</span>
+                            <h3 class="text-2xl font-bold text-slate-800">Menjaga Amanah dengan Tanggung Jawab</h3>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                            Secara bahasa, <strong>amanah</strong> bermakna tepercaya, aman, atau tenteram. Menurut istilah, amanah berarti sesuatu yang dipercayakan atau dititipkan kepada orang lain untuk dijaga dan dijalankan sesuai ketentuan yang berlaku. Sifat amanah wajib dimiliki demi terwujudnya keharmonisan sosial.
+                        </p>
+
+                        <!-- Dalil Amanah -->
+                        <div class="bg-amber-50/50 p-5 rounded-2xl border border-amber-100 space-y-3">
+                            <span class="text-xs font-bold text-amber-700 uppercase tracking-widest block">📖 Dalil Naqli (Al-Qur'an Surat Al-Anfal Ayat 27)</span>
+                            <p class="arabic text-right text-2xl md:text-3xl leading-loose my-2 text-slate-800">يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَخُونُوا اللَّهَ وَالرَّسُولَ وَتَخُونُوا أَمَانَاتِكُمْ وَأَنْتُمْ تَعْلَمُونَ</p>
+                            <p class="text-xs text-slate-500 italic mt-1 leading-relaxed">
+                                "Wahai orang-orang yang beriman! Janganlah kamu mengkhianati Allah dan Rasul, dan (juga) janganlah kamu mengkhianati amanat yang dipercayakan kepadamu, sedang kamu mengetahui."
+                            </p>
+                        </div>
+
+                        <h4 class="font-bold text-slate-800 pt-2">Bentuk-Bentuk Amanah:</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-accent mb-1">1. Amanah kepada Allah</h5>
+                                <p class="text-xs text-slate-500">Menjalankan semua kewajiban ibadah, seperti shalat wajib, puasa, dan menjauhi semua larangan-Nya.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-accent mb-1">2. Amanah kepada Manusia</h5>
+                                <p class="text-xs text-slate-500">Mengembalikan barang pinjaman, menjaga rahasia orang lain, serta menepati janji yang dibuat.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-accent mb-1">3. Amanah kepada Diri Sendiri</h5>
+                                <p class="text-xs text-slate-500">Menjaga kesehatan tubuh, memanfaatkan waktu luang dengan produktif, serta rajin menuntut ilmu.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB MATERI: ISTIQOMAH -->
+                <div id="sub-istiqomah" class="materi-content hidden space-y-6">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-md">Materi III</span>
+                            <h3 class="text-2xl font-bold text-slate-800">Meneguhkan Hati dengan Istiqomah</h3>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                            Secara bahasa, <strong>istiqomah</strong> berarti tegak lurus, konsisten, atau kokoh pendirian. Menurut istilah, istiqomah adalah sikap kukuh dalam mempertahankan keimanan dan kebaikan secara konsisten, tidak goyah oleh cobaan atau godaan kesenangan duniawi.
+                        </p>
+
+                        <!-- Dalil Istiqomah -->
+                        <div class="bg-blue-50/50 p-5 rounded-2xl border border-blue-100 space-y-3">
+                            <span class="text-xs font-bold text-blue-700 uppercase tracking-widest block">📖 Dalil Naqli (Al-Qur'an Surat Al-Ahqaf Ayat 13)</span>
+                            <p class="arabic text-right text-2xl md:text-3xl leading-loose my-2 text-slate-800">إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ</p>
+                            <p class="text-xs text-slate-500 italic mt-1 leading-relaxed">
+                                "Sesungguhnya orang-orang yang berkata, 'Tuhan kami adalah Allah,' kemudian mereka tetap istiqomah, tidak ada rasa khawatir pada mereka, dan mereka tidak (pula) bersedih hati."
+                            </p>
+                        </div>
+
+                        <h4 class="font-bold text-slate-800 pt-2">Ciri-Ciri Orang yang Istiqomah:</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-blue-600 mb-1">Fokus pada Tujuan</h5>
+                                <p class="text-xs text-slate-500">Mampu menyaring pengaruh buruk dari luar dan tetap lurus pada jalan kebenaran.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-blue-600 mb-1">Disiplin Beribadah</h5>
+                                <p class="text-xs text-slate-500">Selalu menjaga kontinuitas (keajekan) ibadah sekalipun dalam amalan kecil.</p>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <h5 class="font-bold text-sm text-blue-600 mb-1">Sabar dan Tabah</h5>
+                                <p class="text-xs text-slate-500">Menghadapi rintangan dengan sabar serta berlapang dada menerima takdir Allah SWT.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. PENERAPAN & KIAT -->
+            <section id="tab-penerapan" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Contoh Perilaku -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-teal-100 text-primary p-2 rounded-xl">🏫</div>
+                            <h3 class="font-bold text-lg text-slate-800">Contoh Perilaku Nyata</h3>
+                        </div>
+                        <p class="text-xs text-slate-500">Aplikasi nyata karakter di lingkungan sosial.</p>
+
+                        <!-- Accordion/Tabs for Perilaku -->
+                        <div class="space-y-2">
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-xs text-primary block mb-1">Di Lingkungan Rumah</span>
+                                <ul class="list-disc list-inside text-xs text-slate-600 space-y-1">
+                                    <li>Mengakui kesalahan dengan jujur kepada orang tua saat tidak sengaja memecahkan barang.</li>
+                                    <li>Menjaga barang titipan milik adik atau kakak secara amanah.</li>
+                                    <li>Istiqomah melaksanakan shalat lima waktu berjamaah di awal waktu.</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-xs text-primary block mb-1">Di Lingkungan Sekolah</span>
+                                <ul class="list-disc list-inside text-xs text-slate-600 space-y-1">
+                                    <li>Mengerjakan ulangan dan ujian sendiri tanpa mencontek/memberi sontekan.</li>
+                                    <li>Menjaga rahasia pribadi teman dan amanah mengembalikan uang kas kelas.</li>
+                                    <li>Istiqomah mengikuti kegiatan literasi dan piket kelas secara bertanggung jawab.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kiat Menumbuhkan -->
+                    <div class="bg-gradient-to-br from-teal-50 to-amber-50 p-6 rounded-2xl border border-slate-150 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-amber-100 text-amber-700 p-2 rounded-xl">🌱</div>
+                            <h3 class="font-bold text-lg text-slate-800">Kiat Menumbuhkan Sifat Mulia</h3>
+                        </div>
+                        <p class="text-xs text-slate-500">Langkah-langkah strategis menata moralitas diri agar terus berkembang.</p>
+                        
+                        <div class="space-y-3 text-sm text-slate-700">
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 font-bold">1</span>
+                                <div>
+                                    <h5 class="font-bold text-xs text-slate-800">Menyadari Muraqabatullah</h5>
+                                    <p class="text-xs text-slate-500">Selalu meyakini bahwa Allah Maha Melihat dan Mendengar apa pun perbuatan kita.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 font-bold">2</span>
+                                <div>
+                                    <h5 class="font-bold text-xs text-slate-800">Mencari Lingkungan Pertemanan Sehat</h5>
+                                    <p class="text-xs text-slate-500">Berteman dengan orang-orang shalih yang selalu menasihati dalam kebenaran.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 font-bold">3</span>
+                                <div>
+                                    <h5 class="font-bold text-xs text-slate-800">Memulai dari Hal Kecil & Rutin</h5>
+                                    <p class="text-xs text-slate-500">Menerapkan kedisiplinan berbuat baik dari hal terkecil, namun konsisten setiap harinya.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. HIKMAH PERILAKU -->
+            <section id="tab-hikmah" class="tab-content hidden space-y-6">
+                <div class="text-center max-w-xl mx-auto mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">Hikmah Mulia</h2>
+                    <p class="text-slate-500 text-sm">Temukan manfaat luar biasa di dunia dan akhirat saat Anda memelihara sifat terpuji ini.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card Hikmah Jujur -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-emerald-500 flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl mb-3">🕊️</div>
+                            <h4 class="font-bold text-lg text-emerald-800 mb-2">Hikmah Jujur</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Kejujuran akan membawa ketenangan jiwa luar biasa karena tidak ada ketakutan akan terbongkarnya kebohongan. Di samping itu, orang jujur akan selalu dipercaya sesama dan dicintai di hadapan Allah SWT.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Hikmah Amanah -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-amber-500 flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl mb-3">🤝</div>
+                            <h4 class="font-bold text-lg text-amber-800 mb-2">Hikmah Amanah</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Kepercayaan orang lain adalah aset kehidupan yang sangat berharga. Orang yang amanah akan mendapatkan kemudahan jalan hidup, rezeki yang berkah, serta dihormati dalam kehidupan bermasyarakat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Hikmah Istiqomah -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-blue-500 flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl mb-3">🏆</div>
+                            <h4 class="font-bold text-lg text-blue-800 mb-2">Hikmah Istiqomah</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Istiqomah mendatangkan perlindungan dari malaikat dan ketenteraman hati, terhindar dari rasa khawatir berlebih. Orang istiqomah juga akan memperoleh keberhasilan besar dalam urusan cita-cita mulia mereka.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. KUIS INTERAKTIF -->
+            <section id="tab-kuis" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 max-w-2xl mx-auto">
+                    <!-- Intro Quiz Screen -->
+                    <div id="quiz-intro" class="text-center space-y-4">
+                        <div class="bg-teal-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto text-2xl">📝</div>
+                        <h3 class="text-2xl font-bold text-slate-800">Uji Pengetahuan Interaktif</h3>
+                        <p class="text-slate-500 text-sm">
+                            Uji pemahaman Anda melalui <strong>10 soal pilihan ganda</strong>. 
+                            Terdiri atas 7 soal Pilihan Ganda Biasa, dan 3 soal Pilihan Ganda Kompleks (pilihan jawaban benar lebih dari satu).
+                        </p>
+                        <button onclick="startQuiz()" class="bg-primary hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-xl transition duration-200 text-sm">Mulai Kuis Sekarang</button>
+                    </div>
+
+                    <!-- Active Quiz Screen -->
+                    <div id="quiz-active" class="hidden space-y-4">
+                        <div class="flex justify-between items-center text-xs text-slate-400 border-b border-slate-100 pb-2">
+                            <span>Soal <strong id="question-number">1</strong> dari 10</span>
+                            <span id="question-badge" class="bg-teal-100 text-primary px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider text-[10px]">Pilihan Ganda Biasa</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-1.5">
+                            <div id="quiz-progress-bar" class="bg-primary h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+
+                        <!-- Question Area -->
+                        <h4 id="question-text" class="text-base md:text-lg font-bold text-slate-800 pt-3">Pertanyaan Kuis...</h4>
+                        <p id="question-instruction" class="text-xs text-slate-500 italic hidden">Pilihlah semua jawaban yang menurut Anda benar!</p>
+
+                        <!-- Options Area -->
+                        <div id="options-container" class="space-y-2.5 pt-2">
+                            <!-- Dynamic options inject -->
+                        </div>
+
+                        <!-- Verify Button (Only shown for Complex questions) -->
+                        <button id="verify-complex-btn" onclick="verifyComplexAnswers()" class="w-full bg-teal-700 hover:bg-primary text-white font-bold py-2.5 px-4 rounded-xl text-xs transition duration-200 mt-2 hidden shadow-md">
+                            Verifikasi Jawaban Anda
+                        </button>
+
+                        <div id="quiz-feedback" class="mt-4 p-4 rounded-xl hidden text-xs font-semibold">
+                            <!-- Feedback text -->
+                        </div>
+
+                        <div class="flex justify-end pt-4">
+                            <button id="next-question-btn" onclick="nextQuestion()" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold px-5 py-2 rounded-xl text-sm transition hidden">Lanjutkan ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Screen -->
+                    <div id="quiz-result" class="hidden text-center space-y-5 py-4">
+                        <div id="result-icon" class="text-5xl">🏆</div>
+                        <h3 class="text-2xl font-bold text-slate-800">Uji Pengetahuan Selesai!</h3>
+                        <div class="max-w-xs mx-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Skor Akhir Anda</p>
+                            <h2 id="result-score" class="text-4xl font-extrabold text-primary mt-1">100</h2>
+                            <p id="result-message" class="text-xs text-slate-600 mt-2">Sangat Baik! Anda menguasai materi dengan luar biasa.</p>
+                        </div>
+                        <div class="flex justify-center space-x-3">
+                            <button onclick="startQuiz()" class="border border-slate-300 text-slate-700 font-semibold px-4 py-2 rounded-xl text-xs hover:bg-slate-50 transition">Ulangi Kuis</button>
+                            <button onclick="switchTab('refleksi')" class="bg-primary hover:bg-teal-800 text-white font-semibold px-4 py-2 rounded-xl text-xs transition">Lanjut ke Lembar Refleksi</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. LEMBAR REFLEKSI -->
+            <section id="tab-refleksi" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 max-w-3xl mx-auto space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-xl md:text-2xl font-bold text-slate-800">Lembar Refleksi & Penilaian Diri</h3>
+                        <p class="text-slate-500 text-xs md:text-sm mt-1">Mari mengevaluasi penerapan perilaku jujur, amanah, dan istiqomah dalam kehidupan kita pribadi secara jujur.</p>
+                    </div>
+
+                    <form id="refleksi-form" onsubmit="generateRefleksiResult(event)" class="space-y-4">
+                        <!-- Table for reflection check -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs md:text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-600 uppercase tracking-wider font-semibold border-b border-slate-200">
+                                        <th class="p-3">Pertanyaan Refleksi Karakter</th>
+                                        <th class="p-3 text-center">Selalu</th>
+                                        <th class="p-3 text-center">Sering</th>
+                                        <th class="p-3 text-center">Jarang</th>
+                                        <th class="p-3 text-center">Pernah/Tidak</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-700">
+                                    <tr>
+                                        <td class="p-3">1. Saya berkata apa adanya kepada orang tua, guru, dan teman tanpa mengurangi kenyataan.</td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-1" value="4" required class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-1" value="3" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-1" value="2" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-1" value="1" class="w-4 h-4 accent-primary"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">2. Saya segera mengembalikan barang/buku milik orang lain/perpustakaan tepat waktu.</td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-2" value="4" required class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-2" value="3" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-2" value="2" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-2" value="1" class="w-4 h-4 accent-primary"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">3. Saya mengerjakan tugas-tugas atau ulangan harian secara mandiri tanpa berbuat curang.</td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-3" value="4" required class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-3" value="3" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-3" value="2" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-3" value="1" class="w-4 h-4 accent-primary"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">4. Saya berupaya konsisten (istiqomah) menjalankan shalat fardhu lima waktu secara disiplin.</td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-4" value="4" required class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-4" value="3" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-4" value="2" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-4" value="1" class="w-4 h-4 accent-primary"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">5. Saya tetap berbuat baik dan belajar rajin meskipun tidak diawasi oleh guru atau orang tua.</td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-5" value="4" required class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-5" value="3" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-5" value="2" class="w-4 h-4 accent-primary"></td>
+                                        <td class="p-3 text-center"><input type="radio" name="ref-5" value="1" class="w-4 h-4 accent-primary"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="flex justify-end pt-3">
+                            <button type="submit" class="bg-primary hover:bg-teal-800 text-white font-semibold px-5 py-2 rounded-xl text-xs transition">Analisis Hasil Refleksi</button>
+                        </div>
+                    </form>
+
+                    <!-- Refleksi Dynamic Report -->
+                    <div id="refleksi-result" class="hidden p-5 bg-gradient-to-br from-teal-50 to-slate-50 rounded-2xl border border-teal-100 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-slate-800 text-base">Hasil Refleksi Diri Anda</h4>
+                            <span id="ref-status-badge" class="bg-teal-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Mulia</span>
+                        </div>
+                        <p id="ref-summary-text" class="text-slate-650 text-xs md:text-sm leading-relaxed">Status karakter Anda saat ini dalam perilaku mulia.</p>
+                        
+                        <!-- Action Plan Suggestion -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">📋 Rencana Aksi (Action Plan) Anda:</span>
+                            <p id="ref-action-text" class="text-xs text-slate-600 leading-relaxed">Rencana aktivitas nyata harian.</p>
+                        </div>
+                        <div class="flex justify-end pt-2">
+                            <button onclick="switchTab('sertifikat')" class="bg-accent hover:bg-amber-600 text-slate-900 font-bold px-4 py-2 rounded-xl text-xs transition shadow flex items-center space-x-1.5">
+                                <span>🎓 Kembangkan Sertifikat Kelulusan Anda</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. SERTIFIKAT KELULUSAN -->
+            <section id="tab-sertifikat" class="tab-content hidden space-y-6">
+                <!-- Instruction Panel -->
+                <div id="certificate-form-panel" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 max-w-3xl mx-auto space-y-4 no-print">
+                    <div class="flex items-center space-x-3 pb-3 border-b border-slate-100">
+                        <span class="text-2xl">🎓</span>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800">Penerbitan Sertifikat Hasil Belajar</h3>
+                            <p class="text-xs text-slate-500">Isi data di bawah ini untuk mencetak atau mengunduh sertifikat capaian belajar Anda.</p>
+                        </div>
+                    </div>
+
+                    <!-- Warning banner if learning not complete -->
+                    <div id="cert-warning-banner" class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3.5 flex items-start space-x-3 text-xs">
+                        <span class="text-base">⚠️</span>
+                        <div>
+                            <p class="font-semibold">Saran Penyelesaian Pembelajaran</p>
+                            <p class="mt-0.5 text-slate-600">Sertifikat akan tampil maksimal jika Anda telah **menyelesaikan Kuis Interaktif** dan **mengisi Lembar Refleksi**.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" for="cert-name-input">Nama Lengkap Siswa</label>
+                            <input type="text" id="cert-name-input" oninput="updateCertificate()" class="w-full text-xs p-3 border border-slate-300 rounded-xl focus:border-primary focus:outline-none" placeholder="Masukkan nama Anda..." value="Siswa Teladan">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" for="cert-school-input">Asal Sekolah / SMP</label>
+                            <input type="text" id="cert-school-input" oninput="updateCertificate()" class="w-full text-xs p-3 border border-slate-300 rounded-xl focus:border-primary focus:outline-none" placeholder="SMP Negeri Contoh..." value="SMP Generasi Rabbani">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" for="cert-teacher-input">Nama Guru Pengampu PAI</label>
+                            <input type="text" id="cert-teacher-input" oninput="updateCertificate()" class="w-full text-xs p-3 border border-slate-300 rounded-xl focus:border-primary focus:outline-none" placeholder="Tulis nama guru PAI..." value="Ustadz Pembina Akhlak, S.Pd.I.">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-between items-center pt-2 gap-2">
+                        <p class="text-[11px] text-slate-500 italic">Klik tombol cetak di samping untuk menyimpan sertifikat sebagai PDF (pilih "Save as PDF" di menu cetak).</p>
+                        <button onclick="window.print()" class="bg-primary hover:bg-teal-800 text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition shadow flex items-center space-x-2">
+                            <span>🖨️</span>
+                            <span>Cetak / Simpan PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Premium Certificate Design -->
+                <div id="certificate-frame" class="bg-amber-50/20 max-w-4xl mx-auto border-[16px] border-double border-primary rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden transition duration-300">
+                    
+                    <!-- Certificate Background Ornaments (Subtle SVGs) -->
+                    <div class="absolute inset-0 pointer-events-none opacity-[0.03] flex items-center justify-center">
+                        <svg class="w-96 h-96" fill="currentColor" viewBox="0 0 100 100">
+                            <path d="M50 0 L100 50 L50 100 L0 50 Z M50 10 L90 50 L50 90 L10 50 Z" />
+                        </svg>
+                    </div>
+
+                    <div class="relative z-10 text-center space-y-6">
+                        <!-- Top Header -->
+                        <div class="space-y-1.5">
+                            <div class="text-primary text-2xl tracking-widest font-bold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                            <span class="text-accent text-xs font-bold uppercase tracking-widest">Sertifikat Penghargaan & Kelulusan</span>
+                            <h2 class="serif-cert text-3xl md:text-5xl font-extrabold text-primary tracking-wide">PIAGAM KETUNTASAN BELAJAR</h2>
+                            <p class="text-xs text-slate-500 uppercase tracking-widest">Nomor Seri: MPI-PAI/VII/S1/2026</p>
+                        </div>
+
+                        <!-- Main Award Statement -->
+                        <div class="space-y-4">
+                            <p class="serif-cert text-slate-600 text-sm md:text-base italic">Dengan rasa syukur dan bangga menerangkan bahwa:</p>
+                            
+                            <!-- Dynamic Student Name -->
+                            <div class="py-2 border-b-2 border-slate-200 max-w-md mx-auto">
+                                <h3 id="cert-display-name" class="serif-cert text-2xl md:text-4xl font-extrabold text-slate-800 tracking-wide uppercase italic">Siswa Teladan</h3>
+                            </div>
+                            
+                            <!-- Dynamic School Name -->
+                            <p class="text-xs md:text-sm text-slate-600 font-semibold tracking-wide">
+                                Asal Sekolah: <span id="cert-display-school" class="text-primary font-bold uppercase">SMP Generasi Rabbani</span>
+                            </p>
+
+                            <p class="text-xs md:text-sm text-slate-650 max-w-xl mx-auto leading-relaxed">
+                                Telah menyelesaikan modul **Media Pembelajaran Interaktif PAI & Budi Pekerti SMP Kelas 7** secara tuntas dengan mempelajari konsep dan mengimplementasikan karakter mulia:
+                            </p>
+                            <p class="font-extrabold text-sm text-primary tracking-widest uppercase">
+                                Jujur, Amanah, dan Istiqomah
+                            </p>
+                        </div>
+
+                        <!-- Learning Achievement Details Grid -->
+                        <div class="grid grid-cols-3 gap-2 max-w-lg mx-auto bg-white/70 backdrop-blur-sm p-4 rounded-2xl border border-slate-100 shadow-sm text-center">
+                            <div class="border-r border-slate-100">
+                                <p class="text-[9px] md:text-[10px] text-slate-500 uppercase font-bold tracking-wider">Ketuntasan</p>
+                                <p id="cert-stat-progress" class="text-base md:text-xl font-extrabold text-primary">10%</p>
+                            </div>
+                            <div class="border-r border-slate-100">
+                                <p class="text-[9px] md:text-[10px] text-slate-500 uppercase font-bold tracking-wider">Nilai Kuis</p>
+                                <p id="cert-stat-quiz" class="text-base md:text-xl font-extrabold text-primary">Belum Ujian</p>
+                            </div>
+                            <div>
+                                <p class="text-[9px] md:text-[10px] text-slate-500 uppercase font-bold tracking-wider">Predikat Diri</p>
+                                <p id="cert-stat-predikat" class="text-[11px] md:text-sm font-extrabold text-teal-600 truncate uppercase">Mulia</p>
+                            </div>
+                        </div>
+
+                        <!-- Footer Signatures & Date -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 pt-6 max-w-2xl mx-auto text-xs text-slate-600">
+                            <!-- Date & System Seal -->
+                            <div class="flex flex-col items-center justify-center space-y-2">
+                                <p>Diterbitkan pada tanggal:</p>
+                                <p id="cert-display-date" class="font-bold border-b border-slate-300 pb-1 w-32 text-center text-slate-800">11 Juni 2026</p>
+                                
+                                <!-- Gold Badge Stamp Decoration -->
+                                <div class="flex items-center space-x-1.5 text-accent mt-2">
+                                    <svg class="w-12 h-12 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                    </svg>
+                                    <div class="text-left">
+                                        <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider leading-none">Terverifikasi</p>
+                                        <p class="font-black text-sm text-slate-700 italic leading-none mt-0.5">SISTEM MPI</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher's Signature Field -->
+                            <div class="flex flex-col items-center justify-end space-y-1">
+                                <p>Mengetahui,</p>
+                                <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Guru Mata Pelajaran PAI</p>
+                                <div class="h-10"></div> <!-- spacing for manual signature -->
+                                <p id="cert-display-teacher" class="font-extrabold border-t border-slate-300 pt-1 w-48 text-center text-slate-800">Ustadz Pembina Akhlak, S.Pd.I.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Detailed Completeness Modal -->
+    <div id="progress-modal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-slate-800">Detail Ketuntasan Pembelajaran</h3>
+                <button onclick="toggleProgressModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✖</button>
+            </div>
+            
+            <div class="py-4 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-600">Total Progres Belajar:</span>
+                    <span id="modal-pct" class="text-xl font-extrabold text-primary">10%</span>
+                </div>
+                
+                <div class="space-y-2">
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-pendahuluan" class="text-emerald-500">✔</span>
+                        <span class="text-slate-600">Pendahuluan (10%)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-peta-konsep" class="text-slate-300">○</span>
+                        <span class="text-slate-600">Eksplorasi Peta Konsep (10%)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-konsep-detail" class="text-slate-300">○</span>
+                        <span class="text-slate-600">Pelajari Detail 3 Sub-Konsep (10%)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-materi-tabs" class="text-slate-300">○</span>
+                        <span class="text-slate-600">Baca 3 Tab Pembahasan Materi (20%)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-penerapan" class="text-slate-300">○</span>
+                        <span class="text-slate-600">Pelajari Penerapan & Kiat (10%)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-hikmah" class="text-slate-300">○</span>
+                        <span class="text-slate-600">Meresapi Hikmah Sifat Mulia (10%)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-kuis" class="text-slate-300">○</span>
+                        <span class="text-slate-600">Menyelesaikan Kuis Interaktif (15%)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-refleksi" class="text-slate-300">○</span>
+                        <span class="text-slate-600">Mengisi Lembar Refleksi (15%)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span id="check-sertifikat" class="text-slate-300">○</span>
+                        <span class="text-slate-600">Menerbitkan Sertifikat Kelulusan (10%)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-end pt-3 border-t border-slate-100">
+                <button onclick="toggleProgressModal()" class="bg-primary hover:bg-teal-800 text-white font-semibold px-4 py-2 rounded-xl text-xs transition shadow">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-4 text-center text-xs mt-auto border-t border-slate-800">
+        <p>© 2026 Media Pembelajaran Interaktif PAI & Budi Pekerti - SMP Kelas 7</p>
+    </footer>
+
+    <!-- JavaScript Control Logic -->
+    <script>
+        // Trackers for learning progress
+        let progressState = {
+            pendahuluan: true, // Land on landing page
+            petaKonsep: false,
+            conceptDetails: { jujur: false, amanah: false, istiqomah: false },
+            materiTabs: { 'sub-jujur': true, 'sub-amanah': false, 'sub-istiqomah': false }, // Default viewed is jujur
+            penerapan: false,
+            hikmah: false,
+            kuis: false,
+            refleksi: false,
+            sertifikat: false
+        };
+
+        // Tab Navigation Logic
+        function switchTab(tabId) {
+            // Track visits
+            if (tabId === 'peta-konsep') progressState.petaKonsep = true;
+            if (tabId === 'penerapan') progressState.penerapan = true;
+            if (tabId === 'hikmah') progressState.hikmah = true;
+            if (tabId === 'sertifikat') {
+                progressState.sertifikat = true;
+                updateCertificate();
+            }
+
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('block');
+            });
+            // Show active tab
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('block');
+
+            // Update tab buttons styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white', 'font-medium');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-primary');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-primary');
+                activeBtn.classList.add('bg-primary', 'text-white', 'font-medium');
+            }
+
+            // Close mobile menu on switch
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('hidden')) {
+                sidebar.classList.add('hidden');
+            }
+
+            // Recalculate Completeness Percentage
+            calculateCompleteness();
+        }
+
+        function toggleMobileNav() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+        }
+
+        // Sub Material Navigation Logic
+        function switchMateriTab(subTabId) {
+            // Track tab read
+            progressState.materiTabs[subTabId] = true;
+
+            document.querySelectorAll('.materi-content').forEach(subTab => {
+                subTab.classList.add('hidden');
+                subTab.classList.remove('block');
+            });
+            document.getElementById(subTabId).classList.remove('hidden');
+            document.getElementById(subTabId).classList.add('block');
+
+            document.querySelectorAll('.materi-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            
+            const mapping = {
+                'sub-jujur': 'materi-btn-jujur',
+                'sub-amanah': 'materi-btn-amanah',
+                'sub-istiqomah': 'materi-btn-istiqomah'
+            };
+            document.getElementById(mapping[subTabId]).classList.add('bg-primary', 'text-white');
+            document.getElementById(mapping[subTabId]).classList.remove('text-slate-600');
+
+            calculateCompleteness();
+        }
+
+        // Interactive Concept Map Details Data
+        const conceptData = {
+            'jujur': {
+                title: 'Jujur (As-Sidqu)',
+                desc: 'Kejujuran mendasari kepribadian mulia seseorang. Diibaratkan sebagai mutiara batin yang bersinar karena ketulusan ucapan dan hati.',
+                points: [
+                    'Sesuai antara ucapan yang disampaikan dengan fakta yang terjadi.',
+                    'Ditegakkan atas dasar kebenaran demi kemaslahatan bersama.',
+                    'Meliputi jujur dalam niat, perkataan, dan segala perbuatan lahiriyah.'
+                ]
+            },
+            'amanah': {
+                title: 'Amanah (Al-Amanah)',
+                desc: 'Sikap amanah membangun jembatan kepercayaan kokoh antar sesama makhluk hidup serta jaminan ketaatan kepada Sang Pencipta.',
+                points: [
+                    'Amanah terhadap perintah dan kewajiban dari Allah SWT.',
+                    'Amanah dalam pertemanan, kemasyarakatan, serta kerahasiaan hubungan sosial.',
+                    'Amanah kepada kualitas diri sendiri (menjaga waktu, kesehatan, belajar).'
+                ]
+            },
+            'istiqomah': {
+                title: 'Istiqomah (Al-Istiqamah)',
+                desc: 'Keteguhan memelihara kemuliaan amal secara berkesinambungan. Menjadikan amal saleh mendarah daging tanpa dipengaruhi rintangan eksternal.',
+                points: [
+                    'Berdiri teguh menjaga nilai akidah islamiyah dalam segala kondisi.',
+                    'Melakukan aksi kebaikan secara kontinu meskipun berskala kecil (konsisten).',
+                    'Mengamalkan keteguhan sikap dalam membela keadilan dan moralitas.'
+                ]
+            }
+        };
+
+        function openConceptDetail(id) {
+            // Track concept detail opened
+            progressState.conceptDetails[id] = true;
+
+            const data = conceptData[id];
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-desc').innerText = data.desc;
+            
+            const pointsUl = document.getElementById('detail-points');
+            pointsUl.innerHTML = '';
+            data.points.forEach(pt => {
+                const li = document.createElement('li');
+                li.innerText = pt;
+                pointsUl.appendChild(li);
+            });
+
+            document.getElementById('concept-detail').classList.remove('hidden');
+
+            calculateCompleteness();
+        }
+
+        function closeConceptDetail() {
+            document.getElementById('concept-detail').classList.add('hidden');
+        }
+
+        // Calculate Learning Completeness Percentage
+        function calculateCompleteness() {
+            let totalPct = 10; // Starts with 10% (Pendahuluan landing)
+
+            // Peta Konsep visited (10%)
+            if (progressState.petaKonsep) {
+                totalPct += 10;
+            }
+
+            // Concept details read (all 3 clicked = 10%)
+            let conceptDetailsCount = Object.values(progressState.conceptDetails).filter(Boolean).length;
+            totalPct += Math.round((conceptDetailsCount / 3) * 10);
+
+            // Pembahasan materi tabs read (all 3 tabs viewed = 20%)
+            let materiTabsCount = Object.values(progressState.materiTabs).filter(Boolean).length;
+            totalPct += Math.round((materiTabsCount / 3) * 20);
+
+            // Penerapan & Kiat visited (10%)
+            if (progressState.penerapan) {
+                totalPct += 10;
+            }
+
+            // Hikmah visited (10%)
+            if (progressState.hikmah) {
+                totalPct += 10;
+            }
+
+            // Kuis completed (15%)
+            if (progressState.kuis) {
+                totalPct += 15;
+            }
+
+            // Refleksi completed (15%)
+            if (progressState.refleksi) {
+                totalPct += 15;
+            }
+
+            // Sertifikat visited (10%)
+            if (progressState.sertifikat) {
+                totalPct += 10;
+            }
+
+            // Make sure the maximum percent is strictly capped at 100
+            if (totalPct > 100) totalPct = 100;
+
+            // Update UI elements
+            document.getElementById('nav-progress-bar').style.width = totalPct + '%';
+            document.getElementById('nav-progress-text').innerText = totalPct + '%';
+            document.getElementById('sidebar-progress-bar').style.width = totalPct + '%';
+            document.getElementById('sidebar-progress-text').innerText = totalPct + '%';
+            document.getElementById('modal-pct').innerText = totalPct + '%';
+
+            // Change progress description guide dynamically
+            const descEl = document.getElementById('progress-desc');
+            if (totalPct < 25) {
+                descEl.innerText = "Mari jelajahi Peta Konsep dan pelajari definisinya.";
+            } else if (totalPct < 55) {
+                descEl.innerText = "Kunjungi Pembahasan Materi dan selidiki dalil-dalilnya.";
+            } else if (totalPct < 70) {
+                descEl.innerText = "Pelajari Kiat Penerapan serta resapi Hikmah Perilaku Mulia.";
+            } else if (totalPct < 85) {
+                descEl.innerText = "Ayo kerjakan Uji Pengetahuan Kuis untuk mengukur pemahaman.";
+            } else if (totalPct < 95) {
+                descEl.innerText = "Isi Lembar Refleksi Diri untuk menyusun rencana aksi karakter.";
+            } else {
+                descEl.innerText = "Selamat! Anda telah menuntaskan seluruh materi pembelajaran ini 🎉";
+            }
+
+            // Update details modal check marks
+            document.getElementById('check-pendahuluan').innerHTML = progressState.pendahuluan ? "✔" : "○";
+            document.getElementById('check-peta-konsep').innerHTML = progressState.petaKonsep ? "✔" : "○";
+            document.getElementById('check-konsep-detail').innerHTML = (conceptDetailsCount === 3) ? "✔" : `${conceptDetailsCount}/3`;
+            document.getElementById('check-materi-tabs').innerHTML = (materiTabsCount === 3) ? "✔" : `${materiTabsCount}/3`;
+            document.getElementById('check-penerapan').innerHTML = progressState.penerapan ? "✔" : "○";
+            document.getElementById('check-hikmah').innerHTML = progressState.hikmah ? "✔" : "○";
+            document.getElementById('check-kuis').innerHTML = progressState.kuis ? "✔" : "○";
+            document.getElementById('check-refleksi').innerHTML = progressState.refleksi ? "✔" : "○";
+            document.getElementById('check-sertifikat').innerHTML = progressState.sertifikat ? "✔" : "○";
+
+            // Color classes
+            const checks = ['check-pendahuluan', 'check-peta-konsep', 'check-konsep-detail', 'check-materi-tabs', 'check-penerapan', 'check-hikmah', 'check-kuis', 'check-refleksi', 'check-sertifikat'];
+            checks.forEach(id => {
+                const el = document.getElementById(id);
+                if (el.innerHTML.includes("✔") || el.innerHTML === "3/3") {
+                    el.className = "text-emerald-500 font-bold";
+                } else {
+                    el.className = "text-slate-400";
+                }
+            });
+        }
+
+        function toggleProgressModal() {
+            const modal = document.getElementById('progress-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Live update certificate details based on input & state
+        function updateCertificate() {
+            // Get values from inputs
+            const inputName = document.getElementById('cert-name-input').value.trim() || 'Siswa Teladan';
+            const inputSchool = document.getElementById('cert-school-input').value.trim() || 'SMP Generasi Rabbani';
+            const inputTeacher = document.getElementById('cert-teacher-input').value.trim() || 'Guru Pembina, S.Pd.I.';
+
+            // Render details inside Certificate
+            document.getElementById('cert-display-name').innerText = inputName;
+            document.getElementById('cert-display-school').innerText = inputSchool;
+            document.getElementById('cert-display-teacher').innerText = inputTeacher;
+
+            // Fetch live progress state
+            const currentPct = document.getElementById('nav-progress-text').innerText;
+            document.getElementById('cert-stat-progress').innerText = currentPct;
+
+            // Fetch live quiz results
+            if (progressState.kuis) {
+                document.getElementById('cert-stat-quiz').innerText = quizScore + " / 100";
+            } else {
+                document.getElementById('cert-stat-quiz').innerText = "Belum Ujian";
+            }
+
+            // Fetch character badge assessment status
+            const currentBadge = document.getElementById('ref-status-badge');
+            if (progressState.refleksi && currentBadge) {
+                document.getElementById('cert-stat-predikat').innerText = currentBadge.innerText;
+            } else {
+                document.getElementById('cert-stat-predikat').innerText = "Belum Refleksi";
+            }
+
+            // Generate/format Today's Date dynamically (using computer's local language formatting)
+            const dateObj = new Date();
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = dateObj.toLocaleDateString('id-ID', dateOptions);
+            document.getElementById('cert-display-date').innerText = formattedDate;
+
+            // Toggle Warning Banner based on learning completeness
+            const warningBanner = document.getElementById('cert-warning-banner');
+            if (progressState.kuis && progressState.refleksi) {
+                warningBanner.classList.add('hidden');
+            } else {
+                warningBanner.classList.remove('hidden');
+            }
+        }
+
+        // Quiz Engine Data & State (7 MCQs, 3 Complex MCQs)
+        const quizQuestions = [
+            // Standard Multiple Choice Questions (1-7)
+            {
+                type: "single",
+                q: "Farhan mengembalikan uang kembalian belanja ibunya yang berlebih sebesar Rp 10.000. Sikap Farhan mencerminkan perilaku...",
+                options: ["Amanah", "Jujur", "Istiqomah", "Optimis"],
+                answer: 1, // index of option
+                explanation: "Sikap menceritakan hal sesungguhnya atau bertindak sesuai kenyataan (tanpa menggelapkan uang kelebihan) merupakan bentuk kejujuran."
+            },
+            {
+                type: "single",
+                q: "Bintang dititipi buku catatan milik guru untuk dibagikan kepada seisi kelas, ia membawanya dengan hati-hati hingga tuntas. Perilaku ini disebut...",
+                options: ["Fathonah", "Tabligh", "Jujur", "Amanah"],
+                answer: 3,
+                explanation: "Menjaga serta menuntaskan titipan atau tugas berharga dari orang lain tanpa ada kerusakan adalah definisi amanah."
+            },
+            {
+                type: "single",
+                q: "Perhatikan pernyataan ini: 'Aris terus belajar setiap hari secara rutin selama 30 menit meskipun lelah bersekolah'. Perilaku Aris mencontohkan...",
+                options: ["Istiqomah", "Jujur", "Amanah", "Sabar"],
+                answer: 0,
+                explanation: "Berbuat baik secara ajek (konsisten/kontinu) dalam menjaga disiplin belajar merepresentasikan sifat istiqomah."
+            },
+            {
+                type: "single",
+                q: "Al-Qur'an surat At-Taubah ayat 119 menyatakan agar orang beriman bersanding mengiringi orang-orang yang...",
+                options: ["Konsisten", "Sabar", "Benar/Jujur", "Sehat wal Afiat"],
+                answer: 2,
+                explanation: "Ayat tersebut memerintahkan kita untuk bersanding bersama orang-orang yang benar (shadiqin/jujur)."
+            },
+            {
+                type: "single",
+                q: "Manakah contoh konkret perilaku amanah di lingkungan kelas/sekolah?",
+                options: [
+                    "Mengumpulkan PR tepat waktu dan membayar uang kas kelas sesuai kesepakatan",
+                    "Meminjam pulpen teman lalu memilikinya secara sepihak",
+                    "Membiarkan halaman kelas kotor saat jadwal piket kita tiba",
+                    "Mencontek jawaban teman yang pandai demi nilai bagus"
+                ],
+                answer: 0,
+                explanation: "Membayar kas kelas dan mengumpulkan tugas tepat waktu adalah bentuk memenuhi tanggung jawab amanat di sekolah."
+            },
+            {
+                type: "single",
+                q: "Kebalikan dari sifat amanah adalah khianat. Secara bahasa khianat berarti melanggar janji atau melanggar kepercayaan. Akibat buruk yang didapatkan orang khianat adalah...",
+                options: [
+                    "Banyak memperoleh pujian dari sesama",
+                    "Kehilangan kepercayaan orang lain dan merugi di akhirat",
+                    "Selalu mendapatkan kemudahan jalan berbisnis",
+                    "Jiwa menjadi sangat tenang dan tenteram"
+                ],
+                answer: 1,
+                explanation: "Khianat akan meruntuhkan reputasi diri sendiri, menjauhkan rasa percaya orang lain, serta memicu dosa besar di mata Allah SWT."
+            },
+            {
+                type: "single",
+                q: "Nabi Muhammad SAW bergelar Al-Amin semenjak masa mudanya karena kejujuran dan ketangguhannya menjaga amanat. Arti Al-Amin adalah...",
+                options: [
+                    "Maha Pengasih",
+                    "Pemimpin yang Kuat",
+                    "Orang yang Dapat Dipercaya",
+                    "Utusan Terakhir"
+                ],
+                answer: 2,
+                explanation: "Al-Amin artinya tepercaya atau orang yang dapat dipercaya karena beliau tidak pernah berbohong maupun berkhianat."
+            },
+            // Complex Multiple Choice Questions (8-10) - Multi Select
+            {
+                type: "complex",
+                q: "Berdasarkan pembagian sifat jujur menurut Imam Al-Ghazali, pilih dimensi kejujuran apa saja yang wajib dimiliki oleh seorang Muslim! (Jawaban benar bisa lebih dari satu)",
+                options: [
+                    "Jujur dalam niat dan kehendak semata-mata karena Allah SWT",
+                    "Jujur dalam perkataan sesuai kenyataan",
+                    "Jujur dalam perbuatan atau perwujudan amal nyata",
+                    "Jujur hanya ketika diawasi oleh orang tua dan guru"
+                ],
+                answers: [0, 1, 2], // indices of correct options
+                explanation: "Imam Al-Ghazali membagi jujur ke dalam 3 dimensi utama: jujur dalam niat (kehendak), jujur dalam perkataan (ucapan), dan jujur dalam perbuatan (amal)."
+            },
+            {
+                type: "complex",
+                q: "Amanah dikelompokkan ke dalam beberapa bentuk pelaksanaan. Dari pilihan di bawah ini, mana saja perilaku yang tergolong amanah kepada Allah SWT? (Jawaban benar bisa lebih dari satu)",
+                options: [
+                    "Mengamalkan ibadah puasa di bulan Ramadhan",
+                    "Merapikan dan memulangkan perkakas dapur pinjaman tetangga",
+                    "Melaksanakan shalat fardhu lima waktu secara disiplin",
+                    "Menjaga kerahasiaan aib atau rahasia berharga milik sahabat dekat"
+                ],
+                answers: [0, 2],
+                explanation: "Menjalankan ibadah puasa dan shalat wajib adalah bentuk memelihara amanat ketaatan vertikal langsung kepada Allah SWT. Adapun menjaga pinjaman dan rahasia teman adalah amanat sesama manusia."
+            },
+            {
+                type: "complex",
+                q: "Istiqomah mendatangkan kedamaian batin. Manakah dari pernyataan di bawah ini yang menunjukkan ciri utama seseorang yang istiqomah dalam kebaikan? (Jawaban benar bisa lebih dari satu)",
+                options: [
+                    "Mampu menjaga rutinitas ibadah harian meskipun tidak dilihat orang lain",
+                    "Tidak mudah berputus asa atau sedih berlarut-larut saat ditimpa cobaan hidup",
+                    "Selalu konsisten membela nilai kebenaran dan kejujuran",
+                    "Mengubah-ubah keyakinan demi mencari aman dari cibiran orang banyak"
+                ],
+                answers: [0, 1, 2],
+                explanation: "Orang yang istiqomah akan konsisten (ikhlas tanpa riya), tangguh menghadapi musibah dengan sabar, serta kokoh memegang prinsip kebenaran."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let quizScore = 0;
+        let answered = false;
+        let selectedComplexOptions = []; // Keep track of checkboxes state
+
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            quizScore = 0;
+            answered = false;
+            selectedComplexOptions = [];
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            selectedComplexOptions = [];
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('next-question-btn').classList.add('hidden');
+            
+            const currentQ = quizQuestions[currentQuestionIdx];
+            document.getElementById('question-number').innerText = currentQuestionIdx + 1;
+            document.getElementById('question-text').innerText = currentQ.q;
+
+            // Update Progress Bar
+            const progressPercentage = ((currentQuestionIdx + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = progressPercentage + '%';
+
+            // Configure Badges and Instructions based on question type
+            const badge = document.getElementById('question-badge');
+            const instruction = document.getElementById('question-instruction');
+            const verifyBtn = document.getElementById('verify-complex-btn');
+
+            if (currentQ.type === 'complex') {
+                badge.innerText = "Pilihan Ganda Kompleks";
+                badge.className = "bg-amber-100 text-amber-700 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider text-[10px]";
+                instruction.classList.remove('hidden');
+                verifyBtn.classList.remove('hidden');
+            } else {
+                badge.innerText = "Pilihan Ganda Biasa";
+                badge.className = "bg-teal-100 text-primary px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider text-[10px]";
+                instruction.classList.add('hidden');
+                verifyBtn.classList.add('hidden');
+            }
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            currentQ.options.forEach((opt, idx) => {
+                if (currentQ.type === 'complex') {
+                    // Render checkbox elements for complex questions
+                    const div = document.createElement('div');
+                    div.className = "quiz-complex-option flex items-center p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition duration-200 cursor-pointer text-xs md:text-sm font-medium";
+                    div.onclick = (e) => {
+                        if (answered) return;
+                        const cb = div.querySelector('input[type="checkbox"]');
+                        // Prevent infinite click toggle if clicking checkbox directly
+                        if (e.target !== cb) cb.checked = !cb.checked;
+                        toggleComplexSelect(idx, cb.checked, div);
+                    };
+                    div.innerHTML = `
+                        <input type="checkbox" class="quiz-cb w-4 h-4 text-teal-600 accent-teal-600 rounded mr-3 pointer-events-none" id="opt-${idx}">
+                        <label class="cursor-pointer select-none" for="opt-${idx}">${opt}</label>
+                    `;
+                    container.appendChild(div);
+                } else {
+                    // Render typical buttons for single-choice questions
+                    const button = document.createElement('button');
+                    button.className = "quiz-opt-btn w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition duration-200 text-xs md:text-sm font-medium flex justify-between items-center";
+                    button.onclick = () => selectOption(idx, button);
+                    button.innerHTML = `<span>${opt}</span><span class="icon"></span>`;
+                    container.appendChild(button);
+                }
+            });
+        }
+
+        // Handle multi-select for Complex MCQs
+        function toggleComplexSelect(idx, isChecked, divEl) {
+            if (isChecked) {
+                if (!selectedComplexOptions.includes(idx)) {
+                    selectedComplexOptions.push(idx);
+                }
+                divEl.classList.add('bg-slate-100/80', 'border-slate-300');
+            } else {
+                selectedComplexOptions = selectedComplexOptions.filter(i => i !== idx);
+                divEl.classList.remove('bg-slate-100/80', 'border-slate-300');
+            }
+        }
+
+        // Handle Single MCQ selection
+        function selectOption(selectedIdx, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const currentQ = quizQuestions[currentQuestionIdx];
+            const feedbackEl = document.getElementById('quiz-feedback');
+            
+            // Highlight options
+            const optButtons = document.querySelectorAll('.quiz-opt-btn');
+            optButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === currentQ.answer) {
+                    btn.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-800');
+                    btn.querySelector('.icon').innerHTML = '✔️';
+                }
+            });
+
+            if (selectedIdx === currentQ.answer) {
+                quizScore += 10; // 10 points per question (Total 10 questions = 100 max score)
+                feedbackEl.className = "mt-4 p-4 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200";
+                feedbackEl.innerHTML = `<p>🎉 Jawaban Anda Benar!</p><p class="mt-1 font-normal text-slate-650">${currentQ.explanation}</p>`;
+            } else {
+                selectedBtn.classList.add('bg-red-50', 'border-red-400', 'text-red-800');
+                selectedBtn.querySelector('.icon').innerHTML = '❌';
+                feedbackEl.className = "mt-4 p-4 rounded-xl text-xs font-semibold bg-red-100 text-red-800 border border-red-200";
+                feedbackEl.innerHTML = `<p>😢 Jawaban Anda Kurang Tepat.</p><p class="mt-1 font-normal text-slate-650">${currentQ.explanation}</p>`;
+            }
+
+            feedbackEl.classList.remove('hidden');
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
+        // Handle Complex Multi-Select Submission & Validation
+        function verifyComplexAnswers() {
+            if (answered) return;
+            
+            // Check if user selected at least one option
+            if (selectedComplexOptions.length === 0) {
+                alert("Pilih setidaknya satu opsi jawaban terlebih dahulu!");
+                return;
+            }
+
+            answered = true;
+            document.getElementById('verify-complex-btn').classList.add('hidden');
+
+            const currentQ = quizQuestions[currentQuestionIdx];
+            const feedbackEl = document.getElementById('quiz-feedback');
+            const optionDivs = document.querySelectorAll('.quiz-complex-option');
+
+            // Sort arrays for comparison
+            const userSelections = [...selectedComplexOptions].sort((a,b) => a-b);
+            const correctSelections = [...currentQ.answers].sort((a,b) => a-b);
+
+            // Verify if arrays match exactly
+            const isCorrect = JSON.stringify(userSelections) === JSON.stringify(correctSelections);
+
+            // Color highlight code for complex items
+            optionDivs.forEach((div, idx) => {
+                const cb = div.querySelector('input[type="checkbox"]');
+                cb.disabled = true;
+
+                const isCorrectOption = currentQ.answers.includes(idx);
+                const isSelectedByUser = selectedComplexOptions.includes(idx);
+
+                if (isCorrectOption) {
+                    div.classList.remove('bg-slate-100/80', 'border-slate-300');
+                    div.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-800');
+                    div.innerHTML += `<span class="ml-auto text-emerald-600 font-bold">✔️ (Benar)</span>`;
+                } else if (isSelectedByUser) {
+                    div.classList.remove('bg-slate-100/80', 'border-slate-300');
+                    div.classList.add('bg-red-50', 'border-red-400', 'text-red-800');
+                    div.innerHTML += `<span class="ml-auto text-red-600 font-bold">❌ (Salah)</span>`;
+                }
+            });
+
+            if (isCorrect) {
+                quizScore += 10;
+                feedbackEl.className = "mt-4 p-4 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200";
+                feedbackEl.innerHTML = `<p>🎉 Jawaban Anda Benar!</p><p class="mt-1 font-normal text-slate-650">${currentQ.explanation}</p>`;
+            } else {
+                feedbackEl.className = "mt-4 p-4 rounded-xl text-xs font-semibold bg-red-100 text-red-800 border border-red-200";
+                feedbackEl.innerHTML = `<p>😢 Jawaban Anda Kurang Tepat.</p><p class="mt-1 text-slate-650">Anda salah mengidentifikasi beberapa kombinasi jawaban. <br><strong>Pembahasan:</strong> ${currentQ.explanation}</p>`;
+            }
+
+            feedbackEl.classList.remove('hidden');
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            
+            const scoreDisplay = document.getElementById('result-score');
+            const messageEl = document.getElementById('result-message');
+            const iconEl = document.getElementById('result-icon');
+            
+            scoreDisplay.innerText = quizScore;
+            
+            if (quizScore >= 80) {
+                iconEl.innerText = '🏆';
+                messageEl.innerText = "Sangat Baik! Anda menguasai materi dengan luar biasa.";
+            } else if (quizScore >= 60) {
+                iconEl.innerText = '👍';
+                messageEl.innerText = "Baik! Anda sudah memahami sebagian besar materi. Teruslah belajar.";
+            } else {
+                iconEl.innerText = '📚';
+                messageEl.innerText = "Mari tingkatkan lagi pemahamanmu dengan mengulas kembali dalil dan penjelasan materi di tab sebelah kiri.";
+            }
+
+            // Progress state: Kuis completed
+            progressState.kuis = true;
+            calculateCompleteness();
+        }
+
+        // Reflection Sheet Generator Logic
+        function generateRefleksiResult(e) {
+            e.preventDefault();
+            
+            // Sum all selected values
+            let score = 0;
+            const radios = document.querySelectorAll('#refleksi-form input[type="radio"]:checked');
+            
+            if (radios.length < 5) {
+                alert("Harap isi semua baris refleksi sebelum menganalisis.");
+                return;
+            }
+
+            radios.forEach(r => {
+                score += parseInt(r.value);
+            });
+
+            const resultDiv = document.getElementById('refleksi-result');
+            const badge = document.getElementById('ref-status-badge');
+            const summaryText = document.getElementById('ref-summary-text');
+            const actionText = document.getElementById('ref-action-text');
+
+            resultDiv.classList.remove('hidden');
+
+            // Threshold assessment
+            if (score >= 17) {
+                badge.className = "bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider";
+                badge.innerText = "Istimewa (Sangat Kuat)";
+                summaryText.innerHTML = "Subhanallah! Berdasarkan hasil evaluasi, Anda telah konsisten menghidupkan nilai-nilai <strong>Jujur, Amanah, dan Istiqomah</strong> dalam ritme keseharian. Jiwa mulia ini wajib dipertahankan.";
+                actionText.innerHTML = "Terus pertahankan kejujuran akademik. Cobalah menjadi agen keteladanan dengan mengajak rekan sekelas membiasakan pengerjaan tugas mandiri dan disiplin waktu shalat.";
+            } else if (score >= 12) {
+                badge.className = "bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider";
+                badge.innerText = "Berkembang Baik";
+                summaryText.innerHTML = "Alhamdulillah! Sifat mulia Anda sudah berkembang dengan stabil. Namun, adakalanya hambatan kemalasan atau lingkungan sesaat mengganggu keajekan perilaku Anda.";
+                actionText.innerHTML = "Fokus pada konsistensi (Istiqomah). Buatlah daftar target harian (misal, merapikan kamar tidur sendiri atau mengumpulkan tugas tepat waktu) lalu centang setiap berhasil dituntaskan.";
+            } else {
+                badge.className = "bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider";
+                badge.innerText = "Butuh Bimbingan";
+                summaryText.innerHTML = "Hasil refleksi mendeteksi Anda masih sering bergelut dengan keraguan, takut tidak dihargai, atau sesekali lalai dalam mengemban amanah hidup.";
+                actionText.innerHTML = "Ayo mulai dari hal terkecil: Akui kebenaran sekalipun terasa berat demi ketenteraman batin. Mintalah bimbingan guru/orang tua dan buat komitmen harian bebas kecurangan.";
+            }
+            
+            // Auto scroll down to view result
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+            // Progress state: Refleksi completed
+            progressState.refleksi = true;
+            calculateCompleteness();
+        }
+    </script>
+</body>
+</html>
